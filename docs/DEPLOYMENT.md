@@ -67,6 +67,10 @@ Verify Google Search Console and link the public website/menu from the correct B
 
 ## Native Next.js deployment on Vercel
 
+The connected project is **kundan-bagh** in the **gitkcoin** Vercel team. Its production alias is https://kundan-bagh.vercel.app, linked to `getkcoin-alt/kundan_bagh` on GitHub with `main` as the production branch. Pushes to that branch trigger deployments automatically. The project uses Node.js 24.x; `NEXT_PUBLIC_SITE_URL` is set to the production alias and `NEXT_PUBLIC_ALLOW_INDEXING=false`.
+
+Vercel Authentication is currently enabled with `all_except_custom_domains`, so the Vercel URLs require authorized access. Search indexing and deployment access are separate controls. See `VERCEL_VALIDATION.md` for the confirmed release and HTTP results.
+
 The repository includes an additional native Next.js build without replacing the existing Sites workflow:
 
 | Purpose | Sites / Cloudflare | Native Next.js / Vercel |

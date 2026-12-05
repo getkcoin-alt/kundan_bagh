@@ -4,6 +4,15 @@ A responsive restaurant website for **Kundan Bagh, Falna, Rajasthan**, built aro
 
 The site separates confirmed restaurant information from fields awaiting owner approval. Menu items, prices, hours, facilities, precise map details and contact numbers are not invented. The supplied street address remains internal until the owner verifies the location.
 
+## Hosting
+
+- Website: https://kundan-bagh.vercel.app
+- Source: https://github.com/getkcoin-alt/kundan_bagh
+- Production branch: `main`; Vercel automatically deploys pushes to this branch.
+- Runtime: native Next.js on Node.js 24.x.
+- Review release: search indexing is off. Vercel Authentication currently protects the Vercel URLs.
+- Deployment evidence: [Vercel validation](docs/VERCEL_VALIDATION.md).
+
 ## Stack and rendering
 
 - TypeScript, React and Next.js App Router conventions.
