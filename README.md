@@ -17,7 +17,7 @@ Both deployment paths retain server-side Places API routes; neither uses a stati
 
 ## Development
 
-Use **Node.js 22.13 or newer**, as required by the toolchain. Select a fixed supported major on Vercel: **24.x** is used for the migration work; **22.x** is also supported at version 22.13 or newer.
+Use **Node.js 24.x**, matching the tested runtime and the pinned package engine. Select the same major in Vercel project settings.
 
 ### Existing Sites workflow
 

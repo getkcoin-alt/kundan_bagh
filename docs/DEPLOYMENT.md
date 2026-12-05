@@ -10,7 +10,7 @@ The reserved Site origin is `https://kundan-bagh-dining-courtyard.foxypeanut.cha
 
 ## Local development
 
-Use a supported Node.js version meeting `package.json`'s engine requirement, currently Node 22.13 or newer. Select **Node 24.x** on Vercel to match the migration environment; **22.x** at version 22.13 or newer is a supported alternative. Avoid an open-ended production Node major.
+Use **Node.js 24.x**, matching the pinned `package.json` engine and tested migration runtime. Select **Node 24.x** in Vercel project settings as well.
 
 For the existing Sites build, use the project's installation workflow and scripts:
 
