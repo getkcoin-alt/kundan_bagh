@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({reset}:{reset:()=>void}){return <main id="main-content" className="error-page"><p className="eyebrow">A BRIEF PAUSE</p><h1>Something didn’t load.</h1><p>Please try again, or return to our home page.</p><div className="button-row"><button className="button button-green" onClick={reset}>Try again</button><a href="/" className="button button-outline">Go home</a></div></main>;}

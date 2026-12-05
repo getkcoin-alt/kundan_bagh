@@ -1,0 +1,2 @@
+import {PageIntro} from "@/components/PageIntro";
+export default function NotFound(){return <main id="main-content"><PageIntro eyebrow="A LITTLE DETOUR" title="Let’s find your way" accent="back to the courtyard." description="The page you’re looking for isn’t here. Our story, menu and visit information are waiting for you."/><div className="not-found-actions"><a className="button button-green" href="/">Back to Kundan Bagh</a><a className="button button-outline" href="/visit">Plan your visit</a></div></main>;}
