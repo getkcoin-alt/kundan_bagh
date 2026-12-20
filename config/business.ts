@@ -98,14 +98,16 @@ export const business: BusinessConfig = {
     verified: false,
   },
   socialProfiles: [],
-  menuPdfUrl: null,
+  menuPdfUrl: "/menu/kundan-bagh-menu.pdf",
   source: ownerSource,
 };
 
 export type MenuItem = {
   id: string;
   name: string;
+  nameHi?: string;
   description: string;
+  descriptionHi?: string;
   price: number;
   currency: "INR";
   diet: "vegetarian" | "non-vegetarian" | "vegan" | null;
@@ -119,13 +121,14 @@ export type MenuItem = {
 export type MenuCategory = {
   id: string;
   name: string;
+  nameHi?: string;
   description: string;
   verified: boolean;
   items: MenuItem[];
 };
 
-/** Add owner-approved items here; prices are INR amounts, not paise. */
-export const menuCategories: MenuCategory[] = [];
+/** Owner-supplied menu; prices are INR amounts, not paise. */
+export { menuCategories } from "./menu-data";
 
 export type GalleryPhoto = {
   id: string;

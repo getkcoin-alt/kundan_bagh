@@ -1,14 +1,118 @@
 "use client";
-import {useMemo,useState} from "react";
-import {Search,Leaf,BookOpen} from "lucide-react";
-import {business,type MenuCategory} from "@/config/business";
-import {Brand,Ornament} from "./Brand";
-import {track} from "@/lib/analytics";
-export function MenuBrowser({categories}:{categories:MenuCategory[]}) {
- const [selected,setSelected]=useState("all"),[query,setQuery]=useState("");
- const approved=useMemo(()=>categories.filter(c=>c.verified).map(c=>({...c,items:c.items.filter(i=>i.verified)})).filter(c=>c.items.length),[categories]);
- const filtered=approved.filter(c=>selected==="all"||c.id===selected).map(c=>({...c,items:c.items.filter(i=>`${i.name} ${i.description}`.toLowerCase().includes(query.toLowerCase().trim()))})).filter(c=>c.items.length);
- if(!approved.length)return <div className="menu-awaiting section-wrap"><div className="menu-folio"><div className="folio-inner"><Brand/><Ornament/><p>THE MENU</p><span>A little anticipation<br/>is part of the pleasure.</span><BookOpen size={25} strokeWidth={1} aria-hidden="true"/></div></div><div className="menu-note"><p className="eyebrow">AT THE TABLE</p><h2>Something to<br/><em>look forward to.</em></h2><p>Our online menu is on its way. The current dishes and prices will be shared here once confirmed by the restaurant.</p><p>Until then, please check the latest menu with the team when you visit.</p>{business.menuPdfUrl&&<a className="button button-green" href={business.menuPdfUrl} target="_blank" rel="noopener noreferrer" data-track="menu_pdf_open">View the menu PDF</a>}<a className="button button-outline" href="/visit">Plan your visit <MapPinSmall/></a></div></div>;
- return <section className="menu-browser section-wrap" aria-label="Restaurant menu"><div className="menu-controls"><div className="category-tabs" role="group" aria-label="Filter menu categories"><button aria-pressed={selected==="all"} onClick={()=>setSelected("all")}>All dishes</button>{approved.map(c=><button key={c.id} aria-pressed={selected===c.id} onClick={()=>{setSelected(c.id);track("menu_category",{category:c.id});}}>{c.name}</button>)}</div><label className="menu-search"><Search size={18} aria-hidden="true"/><span className="sr-only">Search dishes</span><input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Find a dish"/></label></div><p className="sr-only" role="status">{filtered.reduce((n,c)=>n+c.items.length,0)} dishes shown</p>{filtered.length?filtered.map(c=><section className="menu-category" key={c.id}><h2>{c.name}</h2>{c.description&&<p>{c.description}</p>}<div className="menu-items">{c.items.map(i=><article className="menu-item" key={i.id}>{i.image&&<img src={i.image} alt={i.name} width={160} height={160} loading="lazy"/>}<div><div className="dish-heading"><h3>{i.name}</h3><span>{new Intl.NumberFormat("en-IN",{style:"currency",currency:i.currency,maximumFractionDigits:2}).format(i.price)}</span></div><p>{i.description}</p><div className="dish-labels">{i.diet&&<span className={`diet diet-${i.diet}`}><Leaf size={13} aria-hidden="true"/>{i.diet}</span>}{i.popular&&<span>House favourite</span>}</div>{i.allergens?.length?<p className="allergens">Contains: {i.allergens.join(", ")}</p>:null}</div></article>)}</div></section>):<div className="empty-search"><h2>No dishes found.</h2><p>Try another search or browse the full menu.</p><button className="button button-outline" onClick={()=>{setQuery("");setSelected("all");}}>Show all dishes</button></div>}<p className="menu-advice">Please tell the restaurant team about any allergies before ordering.</p></section>;
+
+import { useId, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import type { MenuCategory } from "@/config/business";
+import { track } from "@/lib/analytics";
+
+type MenuLanguage = "both" | "en" | "hi";
+const priceFormat = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+function searchable(value: string) {
+  return value.normalize("NFKC").toLocaleLowerCase("en-IN").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
 }
-function MapPinSmall(){return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>;}
+
+export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
+  const [selected, setSelected] = useState("all");
+  const [query, setQuery] = useState("");
+  const [language, setLanguage] = useState<MenuLanguage>("both");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
+  const controlId = useId();
+  const approved = useMemo(() => categories
+    .filter(category => category.verified)
+    .map(category => ({
+      ...category,
+      items: category.items.filter(item => item.verified).map(item => ({
+        ...item,
+        searchText: searchable([item.name, item.nameHi, item.description, item.descriptionHi, category.name, category.nameHi].filter(Boolean).join(" ")),
+      })),
+    }))
+    .filter(category => category.items.length > 0), [categories]);
+  const search = searchable(query);
+  const filtered = approved
+    .filter(category => selected === "all" || category.id === selected)
+    .map(category => ({ ...category, items: category.items.filter(item => item.searchText.includes(search)) }))
+    .filter(category => category.items.length > 0);
+  const totalCount = approved.reduce((count, category) => count + category.items.length, 0);
+  const resultCount = filtered.reduce((count, category) => count + category.items.length, 0);
+  const hasFilters = selected !== "all" || Boolean(query.trim());
+
+  function selectCategory(id: string) {
+    setSelected(id);
+    track("menu_category", { category: id });
+    requestAnimationFrame(() => results.current?.scrollIntoView({ block: "start", behavior: "auto" }));
+  }
+  function resetFilters() {
+    setSelected("all");
+    setQuery("");
+    searchInput.current?.focus();
+  }
+
+  if (approved.length === 0) {
+    return <section className="kb-menu-browser section-wrap" aria-label="Restaurant menu"><div className="kb-menu-empty"><h2>The menu is being updated.</h2><p>Please ask the restaurant team for the current dishes and prices.</p><a className="button button-green" href="/visit">Plan your visit <ArrowUpRight size={17} aria-hidden="true" /></a></div></section>;
+  }
+
+  return <section className="kb-menu-browser section-wrap" aria-label="Restaurant menu" id="browse-menu">
+    <div className="kb-menu-preferences">
+      <p className="kb-menu-collection"><span className="kb-menu-collection-dot" aria-hidden="true" />{totalCount} dishes to explore</p>
+      <div className="kb-menu-language" role="group" aria-label="Menu language">
+        <span className="kb-menu-language-label">Language</span>
+        <button type="button" onClick={() => setLanguage("both")} aria-pressed={language === "both"}>Both</button>
+        <button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"}>English</button>
+        <button type="button" lang="hi" onClick={() => setLanguage("hi")} aria-pressed={language === "hi"}>हिंदी</button>
+      </div>
+    </div>
+    <div className="kb-menu-controls">
+      <div className="kb-menu-control-row">
+        <div className="kb-menu-search">
+          <Search size={20} strokeWidth={1.7} aria-hidden="true" />
+          <label className="sr-only" htmlFor={`${controlId}-search`}>Search menu in English or Hindi</label>
+          <input ref={searchInput} id={`${controlId}-search`} type="search" value={query} onChange={event => setQuery(event.target.value)} onBlur={() => { if (query.trim()) track("menu_search", { results: resultCount }); }} placeholder="Find a dish…" autoComplete="off" autoCapitalize="none" spellCheck={false} aria-controls={`${controlId}-results`} />
+          {query ? <button type="button" className="kb-menu-search-clear" aria-label="Clear search" onClick={() => { setQuery(""); searchInput.current?.focus(); }}><X size={17} aria-hidden="true" /></button> : null}
+        </div>
+        <div className="kb-menu-select">
+          <SlidersHorizontal size={17} aria-hidden="true" />
+          <label className="sr-only" htmlFor={`${controlId}-category`}>Choose a menu category</label>
+          <select id={`${controlId}-category`} value={selected} onChange={event => selectCategory(event.target.value)} aria-controls={`${controlId}-results`}>
+            <option value="all">All categories</option>
+            {approved.map(category => <option key={category.id} value={category.id}>{language === "hi" ? category.nameHi || category.name : category.name}</option>)}
+          </select>
+          <ChevronDown size={15} aria-hidden="true" />
+        </div>
+      </div>
+      <div className="kb-menu-category-rail" role="group" aria-label="Menu category shortcuts">
+        <button type="button" aria-pressed={selected === "all"} onClick={() => selectCategory("all")}>All dishes <span>{totalCount}</span></button>
+        {approved.map(category => <button type="button" key={category.id} aria-pressed={selected === category.id} onClick={() => selectCategory(category.id)} lang={language === "hi" ? "hi" : undefined}>{language === "hi" ? category.nameHi || category.name : category.name}<span>{category.items.length}</span></button>)}
+      </div>
+    </div>
+    <div className="kb-menu-results" id={`${controlId}-results`} ref={results}>
+      <div className="kb-menu-result-bar">
+        <p role="status" aria-live="polite" aria-atomic="true"><strong>{resultCount}</strong> {resultCount === 1 ? "dish" : "dishes"}{hasFilters ? " found" : ` · ${approved.length} categories`}</p>
+        {hasFilters ? <button type="button" className="kb-menu-reset" onClick={resetFilters}><X size={14} aria-hidden="true" />Reset filters</button> : <span className="kb-menu-currency">Prices in ₹</span>}
+      </div>
+      {filtered.length > 0 ? <div className="kb-menu-groups">
+        {filtered.map(category => <section className="kb-menu-card" key={category.id} aria-labelledby={`${controlId}-${category.id}`} data-menu-category={category.id}>
+          <header className="kb-menu-card-header">
+            <div><p className="kb-menu-card-kicker">{category.items.length} {category.items.length === 1 ? "DISH" : "DISHES"}</p><h2 id={`${controlId}-${category.id}`} className={language === "hi" ? "kb-menu-hindi" : undefined} lang={language === "hi" ? "hi" : undefined}>{language === "hi" ? category.nameHi || category.name : category.name}</h2>{language === "both" && category.nameHi ? <p className="kb-menu-card-hindi kb-menu-hindi" lang="hi">{category.nameHi}</p> : null}</div>
+            <span className="kb-menu-card-flower" aria-hidden="true">✳</span>
+          </header>
+          <ul className="kb-menu-dishes">
+            {category.items.map(item => {
+              const isSpecial = /^Kundan Bagh[’']s Special/.test(item.name);
+              return <li className={`kb-menu-dish${isSpecial ? " kb-menu-dish-special" : ""}`} key={item.id} data-menu-item={item.id}>
+                {isSpecial ? <span className="kb-menu-special-label"><Sparkles size={13} aria-hidden="true" />House special</span> : null}
+                <div className="kb-menu-dish-heading"><h3 className={language === "hi" ? "kb-menu-hindi" : undefined} lang={language === "hi" ? "hi" : undefined}>{language === "hi" ? item.nameHi || item.name : item.name}</h3><span className="kb-menu-price">{priceFormat.format(item.price)}</span></div>
+                {language === "both" && item.nameHi ? <p className="kb-menu-dish-hindi kb-menu-hindi" lang="hi">{item.nameHi}</p> : null}
+                {language !== "hi" && item.description ? <p className="kb-menu-description">{item.description}</p> : null}
+                {language !== "en" && item.descriptionHi ? <p className="kb-menu-description kb-menu-hindi" lang="hi">{item.descriptionHi}</p> : null}
+                {language === "hi" && !item.descriptionHi && item.description ? <p className="kb-menu-description">{item.description}</p> : null}
+                {item.allergens?.length ? <p className="kb-menu-allergens">Contains: {item.allergens.join(", ")}</p> : null}
+              </li>;
+            })}
+          </ul>
+        </section>)}
+      </div> : <div className="kb-menu-empty"><div className="kb-menu-empty-icon"><Search size={28} strokeWidth={1.4} aria-hidden="true" /></div><h2>No dishes found.</h2><p>Try a different dish name in English or Hindi, or explore all categories.</p><button type="button" className="button button-green" onClick={resetFilters}>Show the full menu <ArrowUpRight size={17} aria-hidden="true" /></button></div>}
+    </div>
+    <p className="kb-menu-footer-note">Please let our team know about any food allergies before ordering.</p>
+  </section>;
+}

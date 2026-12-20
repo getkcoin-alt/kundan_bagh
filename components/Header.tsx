@@ -10,14 +10,15 @@ const links = [{href:"/",label:"Home"},{href:"/#our-story",label:"Our story"},{h
 
 export function Header() {
   const path = usePathname();
+  const isMenuPage = path === "/menu";
   const dialog = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const close = () => { dialog.current?.close(); document.body.style.overflow = ""; toggle.current?.focus(); };
   useEffect(() => { dialog.current?.close(); document.body.style.overflow = ""; }, [path]);
   useEffect(() => () => { document.body.style.overflow = ""; }, []);
   return <>
-    <div className="location-ribbon"><span>THE DINING COURTYARD</span><span><MapPin size={12} aria-hidden="true"/> FALNA, RAJASTHAN</span></div>
-    <header className="site-header">
+    <div className={`location-ribbon${isMenuPage ? " menu-location-ribbon" : ""}`}><span>THE DINING COURTYARD</span><span><MapPin size={12} aria-hidden="true"/> FALNA, RAJASTHAN</span></div>
+    <header className={`site-header${isMenuPage ? " menu-site-header" : ""}`}>
       <a className="brand-link" href="/" aria-label="Kundan Bagh home"><Brand priority/></a>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(link => <a key={link.href} href={link.href} aria-current={path===link.href ? "page" : undefined}>{link.label}</a>)}</nav>
       <a className="button button-outline header-cta" href="/visit">Find us <MapPin size={15} aria-hidden="true"/></a>

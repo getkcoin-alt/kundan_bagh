@@ -117,7 +117,7 @@ export function restaurantJsonLd(): JsonLd {
     }));
   }
   const hasMenu = menuCategories.some((category) => category.verified && category.items.some((item) => item.verified));
-  if (hasMenu || business.menuPdfUrl) restaurant.hasMenu = absoluteUrl(business.menuPdfUrl || "/menu");
+  if (hasMenu || business.menuPdfUrl) restaurant.hasMenu = absoluteUrl(hasMenu ? "/menu" : business.menuPdfUrl!);
   const images = galleryPhotos.filter((photo) => photo.verified).map((photo) => absoluteUrl(photo.src));
   if (images.length) restaurant.image = images;
   return restaurant;
@@ -145,6 +145,28 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>): 
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function menuJsonLd(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": absoluteUrl("/menu#menu"),
+    name: "Kundan Bagh Menu",
+    url: absoluteUrl("/menu"),
+    inLanguage: ["en-IN", "hi-IN"],
+    hasMenuSection: menuCategories.filter(category => category.verified).map(category => ({
+      "@type": "MenuSection",
+      name: category.name,
+      hasMenuItem: category.items.filter(item => item.verified).map(item => ({
+        "@type": "MenuItem",
+        name: item.name,
+        ...(item.nameHi ? { alternateName: item.nameHi } : {}),
+        ...(item.description ? { description: item.description } : {}),
+        offers: { "@type": "Offer", price: item.price, priceCurrency: item.currency },
+      })),
     })),
   };
 }
