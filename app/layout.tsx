@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  ...pageMetadata({title:"Kundan Bagh | The Dining Courtyard, Falna",description:"Discover Kundan Bagh — The Dining Courtyard in Falna, Rajasthan. Explore our story, find menu updates and plan your visit."}),
+  ...pageMetadata({title:"Kundan Bagh | The Dining Courtyard, Bali",description:"Discover Kundan Bagh — The Dining Courtyard in Bali, Rajasthan. Explore our story, find menu updates and plan your visit."}),
   icons: {
     icon: "/images/kundan-bagh-logo.webp",
     apple: "/images/kundan-bagh-logo.webp",

@@ -1,7 +1,7 @@
 /**
  * Single source of truth for owner-approved restaurant content.
  * Empty values are intentional: do not fill them with sample business data.
- * Keep suppliedAddress internal until the owner confirms the exact Maps pin.
+ * Location is confirmed by the owner's Google Maps share link.
  */
 export type Source = {
   kind: "owner" | "official";
@@ -33,6 +33,7 @@ export type BusinessConfig = {
     longitude: number | null;
     verified: boolean;
     suppliedAddress: string;
+    source: Source;
   };
   phone: string | null;
   whatsapp: string | null;
@@ -48,6 +49,7 @@ export type BusinessConfig = {
     embedUrl: string | null;
     searchUrl: string;
     verified: boolean;
+    source: Source;
   };
   socialProfiles: string[];
   menuPdfUrl: string | null;
@@ -60,11 +62,18 @@ export const ownerSource: Source = {
   verifiedOn: "2026-12-05",
 };
 
+export const locationSource: Source = {
+  kind: "owner",
+  label: "Owner-supplied Google Maps location; address checked against its Google Maps redirect",
+  url: "https://maps.app.goo.gl/m1iQzRBMtNCsUxJc8?g_st=ic",
+  verifiedOn: "2026-12-23",
+};
+
 export const business: BusinessConfig = {
   name: "Kundan Bagh",
   tagline: "The Dining Courtyard",
   previousName: "Papa’s Jawai Restaurant Cafe",
-  description: "Kundan Bagh — The Dining Courtyard is a restaurant in Falna, Rajasthan, India.",
+  description: "Kundan Bagh — The Dining Courtyard is a restaurant on Bali Road, Shri Sela, Bali, Rajasthan, India.",
   logo: {
     src: "/images/kundan-bagh-logo.webp",
     alt: "Kundan Bagh — The Dining Courtyard official logo",
@@ -72,15 +81,16 @@ export const business: BusinessConfig = {
     height: 854,
   },
   location: {
-    city: "Falna",
+    city: "Bali",
     region: "Rajasthan",
     country: "India",
-    streetAddress: null,
-    postalCode: null,
+    streetAddress: "Bali Road, Shri Sela",
+    postalCode: "306701",
     latitude: null,
     longitude: null,
-    verified: false,
-    suppliedAddress: "Ranakpur Road, Shri Sela, Falna, Rajasthan 306701, India",
+    verified: true,
+    suppliedAddress: "Bali Road, Shri Sela, Bali, Rajasthan 306701, India",
+    source: locationSource,
   },
   phone: null,
   whatsapp: null,
@@ -90,12 +100,13 @@ export const business: BusinessConfig = {
   facilities: [],
   priceRange: null,
   maps: {
-    url: null,
+    url: "https://maps.app.goo.gl/m1iQzRBMtNCsUxJc8?g_st=ic",
     placeId: null,
     reviewUrl: null,
     embedUrl: null,
-    searchUrl: "https://www.google.com/maps/search/?api=1&query=Papa%27s%20Jawai%20Restaurant%20Cafe%20Falna%20Rajasthan",
-    verified: false,
+    searchUrl: "https://www.google.com/maps/search/?api=1&query=Kundan%20Bagh%20Bali%20Road%20Shri%20Sela%20Bali%20Rajasthan",
+    verified: true,
+    source: locationSource,
   },
   socialProfiles: [],
   menuPdfUrl: "/menu/kundan-bagh-menu.pdf",
@@ -170,9 +181,9 @@ export const verifiedFaqs: FAQItem[] = [
   {
     id: "location",
     question: "Where is Kundan Bagh?",
-    answer: "Kundan Bagh — The Dining Courtyard is in Falna, Rajasthan, India.",
+    answer: "Kundan Bagh — The Dining Courtyard is on Bali Road, Shri Sela, Bali, Rajasthan 306701, India. Open our Google Maps location for the exact pin and directions.",
     verified: true,
-    source: ownerSource,
+    source: locationSource,
   },
   {
     id: "name",
@@ -209,7 +220,7 @@ export const nearbyAttractions: NearbyAttraction[] = [
     distanceKm: null,
     driveMinutes: null,
     routeVerified: false,
-    visitNote: "If your journey takes you through Falna, you can include Kundan Bagh in your dining plans. Check your route before travelling.",
+    visitNote: "If your journey takes you through Bali, you can include Kundan Bagh in your dining plans. Check your route before travelling.",
   },
   {
     id: "jawai-region",
@@ -235,6 +246,6 @@ export const nearbyAttractions: NearbyAttraction[] = [
     distanceKm: null,
     driveMinutes: null,
     routeVerified: false,
-    visitNote: "Travelling via Falna? Check the current route and plan your dining stop around your temple visit.",
+    visitNote: "Travelling via Bali? Check the current route and plan your dining stop around your temple visit.",
   },
 ];

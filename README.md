@@ -2,7 +2,7 @@
 
 A responsive restaurant website for **Kundan Bagh, Falna, Rajasthan**, built around the supplied official logo, forest greens, warm ivory, antique gold and self-hosted editorial typography.
 
-The site separates confirmed restaurant information from fields awaiting owner approval. Menu items, prices, hours, facilities, precise map details and contact numbers are not invented. The supplied street address remains internal until the owner verifies the location.
+The site uses owner-approved menu items, prices and location details. The Google Maps link supplied on 23 December 2026 confirms Kundan Bagh at Bali Road, Shri Sela, Bali, Rajasthan 306701. Unconfirmed hours, facilities and contact numbers remain unpublished.
 
 ## Hosting
 
@@ -114,7 +114,7 @@ Linting is run through the ESLint CLI. It does not depend on the removed `next l
 
 Edit `config/business.ts` to add approved business information. Keep source records and verification flags accurate.
 
-1. Confirm the restaurant's Google Maps share link, pin and Place ID before enabling exact directions, map embedding or structured geographic data. The fallback is explicitly labelled **Search Google Maps**.
+1. The owner-confirmed Google Maps location is configured in `config/business.ts`. The location QR uses that exact share link and is available on `/visit`; downloadable assets are in `public/location/`. Coordinates, a new Place ID and an embed URL remain unset until verified. Do not reuse the former Papa’s listing ID for the new location.
 2. Add the country-coded phone and WhatsApp numbers. Contact actions appear only when usable values are configured.
 3. Add verified menu categories and items, including current INR prices, dietary labels and owner-approved photographs. Empty data produces an honest empty state.
 4. Add authorized restaurant photos to `public/` and their metadata to `galleryPhotos`. Never copy Google Maps photos into the repository.

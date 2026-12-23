@@ -1,0 +1,25 @@
+.location-qr-card{position:relative;isolation:isolate;min-width:0;overflow:hidden;padding:30px;border-radius:22px;background:var(--botanical);border:1px solid #c4bd9880;box-shadow:0 16px 40px #1424160b}
+.location-qr-botanical{position:absolute;width:94%;height:115%;right:-27%;bottom:-25%;color:var(--champagne);opacity:.15;pointer-events:none;z-index:-1}
+.location-qr-panel{position:relative;background:var(--ivory);border:1px solid var(--champagne);border-radius:120px 120px 15px 15px;padding:38px 27px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.location-qr-kicker{font-size:10px;line-height:1.6;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);max-width:260px;margin:0 0 12px}
+.location-qr-panel h3{font-family:var(--serif),Georgia,serif;font-size:36px;font-weight:600;line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;color:var(--forest)}
+.location-qr-description{font-size:14px;line-height:1.7;font-weight:450;color:#58634e;max-width:260px;margin:0 0 22px}
+.location-qr-view{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
+.location-qr-image-link{display:block;width:min(250px,100%);padding:12px;border-radius:14px;background:#fff;border:1px solid #e3e2d6;flex-shrink:1;transition:box-shadow .18s}
+.location-qr-image-link:hover{box-shadow:0 4px 16px #14241615}
+.location-qr-image-link img{display:block;width:100%;height:auto;aspect-ratio:1;max-width:none;border-radius:0}
+.location-qr-place{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.6;font-weight:550;color:#59674f;margin:15px 0 18px}
+.location-qr-place svg{flex-shrink:0;color:var(--gold-text)}
+.location-qr-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;max-width:285px}
+.location-qr-actions .location-qr-open{border-radius:10px;min-height:49px;font-size:14px;font-weight:650;line-height:1.5;padding:12px 14px;gap:12px}
+.location-qr-save{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:45px;border:1px solid #c6ccb9;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:550;line-height:1.5;color:#35482c;background:#fffaf4;transition:background .18s,border-color .18s}
+.location-qr-save:hover{background:#ecefdf;border-color:#899676}
+.location-qr-view-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 10px;margin-top:8px;border:0;border-radius:8px;background:transparent;font-size:13px;font-weight:600;line-height:1.5;color:#596646;text-decoration:underline;text-decoration-color:#b18a4377;text-underline-offset:4px;cursor:pointer}
+.location-qr-view-toggle:hover{background:#e9edde;color:var(--forest)}
+.location-qr-card :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.location-qr-map{width:100%;min-width:0;overflow:hidden;border:1px solid #d5d9c9;border-radius:12px;background:#e6eadf}
+.location-qr-map iframe{display:block;width:100%;min-height:300px;height:320px;border:0}
+@media(max-width:1000px) and (min-width:701px){.location-qr-card{padding:18px}.location-qr-panel{padding:34px 18px 22px;border-radius:100px 100px 13px 13px}.location-qr-panel h3{font-size:31px}.location-qr-kicker{font-size:9px}.location-qr-description{font-size:14px}.location-qr-image-link{padding:10px}.location-qr-place{font-size:12px}.location-qr-actions .location-qr-open{font-size:13px;padding-left:10px;padding-right:10px;gap:8px}}
+@media(max-width:700px){.location-qr-card{padding:20px;border-radius:20px;width:100%;max-width:480px;margin-inline:auto}.location-qr-panel{padding:34px 20px 24px;border-radius:120px 120px 13px 13px}.location-qr-panel h3{font-size:35px}.location-qr-description{font-size:15px;line-height:1.65}.location-qr-image-link{width:min(250px,100%);padding:10px}.location-qr-place{font-size:13px}.location-qr-actions .location-qr-open,.location-qr-save{font-size:15px}.location-qr-view-toggle{font-size:14px}.location-qr-map iframe{height:300px}}
+@media(max-width:370px){.location-qr-card{padding:15px;border-radius:17px}.location-qr-panel{padding:31px 15px 20px;border-radius:100px 100px 12px 12px}.location-qr-panel h3{font-size:31px}.location-qr-kicker{font-size:9px;max-width:205px}.location-qr-description{font-size:14px;line-height:1.65;margin-bottom:18px}.location-qr-image-link{padding:8px}.location-qr-place{font-size:12px}.location-qr-actions .location-qr-open,.location-qr-save{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.location-qr-card *{transition:none}}

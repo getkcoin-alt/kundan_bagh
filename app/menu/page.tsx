@@ -7,7 +7,7 @@ import { pageMetadata, breadcrumbJsonLd, menuJsonLd, serializeJsonLd } from "@/l
 import "./menu.css";
 
 export const metadata = pageMetadata({
-  title: "Menu | Kundan Bagh, Falna",
+  title: "Menu | Kundan Bagh, Bali",
   description: "Explore Kundan Bagh’s menu with prices in English and Hindi. Browse thalis, paneer dishes, Indian breads, Chinese favourites, drinks and desserts.",
   path: "/menu",
 });

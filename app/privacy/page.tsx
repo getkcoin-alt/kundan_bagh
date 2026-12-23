@@ -3,7 +3,7 @@ import { ResetAnalytics } from "@/components/Analytics";
 import { pageMetadata, breadcrumbJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Privacy | Kundan Bagh, Falna",
+  title: "Privacy | Kundan Bagh, Bali",
   description: "How the Kundan Bagh website handles enquiries, optional analytics, Google Maps features and your choices.",
   path: "/privacy",
 });

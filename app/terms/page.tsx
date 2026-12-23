@@ -2,7 +2,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { pageMetadata, breadcrumbJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Website Terms | Kundan Bagh, Falna",
+  title: "Website Terms | Kundan Bagh, Bali",
   description: "Information about using Kundan Bagh’s website, table enquiries, regional travel content and Google Maps features.",
   path: "/terms",
 });
@@ -18,7 +18,7 @@ export default function TermsPage() {
         <p>Last updated: 5 December 2026.</p>
 
         <h2>Restaurant information</h2>
-        <p>This website introduces Kundan Bagh — The Dining Courtyard in Falna, Rajasthan. Menu items, prices, opening hours and contact details are published as they are confirmed. Please check with the restaurant about availability and any requirements that are important to your visit.</p>
+        <p>This website introduces Kundan Bagh — The Dining Courtyard in Bali, Rajasthan. Menu items, prices, opening hours and contact details are published as they are confirmed. Please check with the restaurant about availability and any requirements that are important to your visit.</p>
         <p>Where a Maps link opens a search under the former name, Papa’s Jawai Restaurant Cafe, check the listing before travelling. A search link is not a guarantee of an exact entrance pin.</p>
 
         <h2>Enquiries and reservations</h2>
